@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Free NACC PSW exam practice: 2,472 multiple-choice questions across all 13 modules, timed mock exams, flashcards, and key notes, with your progress saved in your own browser. No sign-up." />
+<meta name="description" content="Free NACC PSW exam practice: 2,472 multiple-choice questions across all 13 modules, timed mock exams, flashcards, key notes, and a done pile for questions you have mastered, with your progress saved in your own browser. No sign-up." />
 <link rel="icon" href="data:," />
 <title>NACC PSW Exam Practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -304,8 +304,65 @@ details.note li::marker{color:var(--teal)}
 .btn.danger{border:1.5px solid var(--bad);color:var(--bad);background:var(--surface)}
 .btn.danger:hover{background:var(--bad-soft)}
 .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
-@media(max-width:560px){nav.tabs button{font-size:.76rem;padding:9px 1px;letter-spacing:-.01em}}
-@media(max-width:380px){nav.tabs button{font-size:.7rem}}
+/* done pile */
+.btn.small{padding:10px 16px;font-size:.94rem;min-height:2.75rem;border-radius:12px}
+.done-toggle{margin-top:14px}
+.done-toggle[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.coverage{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin:18px 0}
+.coverage .big{font-family:"Source Serif 4",Georgia,serif;font-size:2.2rem;font-weight:700;line-height:1.1;color:var(--teal)}
+.coverage .big span{font-size:1.15rem;color:var(--muted);font-weight:600}
+.coverage p{color:var(--muted);margin:6px 0 0}
+.cov-bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:14px 0 4px}
+.cov-bar i{display:block;height:100%;background:var(--good);border-radius:999px;transition:width .3s ease}
+.cov-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.92rem}
+.include-row{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px 16px;margin:16px 0;box-shadow:var(--shadow)}
+.include-row .tx{flex:1;min-width:0}
+.include-row .tx b{display:block}
+.include-row .tx span{color:var(--muted);font-size:.92rem}
+.switch{flex:0 0 auto;width:58px;height:34px;border-radius:999px;background:var(--surface2);
+  border:1.5px solid var(--line);position:relative;min-height:34px;padding:0}
+.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--line);transition:left .2s ease,background .2s ease}
+.switch[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+.switch[aria-pressed="true"] i{left:27px;background:var(--teal-ink);border-color:transparent}
+.pool-note{color:var(--muted);font-weight:600;margin:14px 0 0}
+.pool-note b{color:var(--teal)}
+.done-view{padding-top:26px}
+.done-view h2{font-size:1.9rem}
+.done-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:14px;padding:0 14px;min-height:3.25rem}
+.search-box:focus-within{border-color:var(--teal)}
+.search-box input{flex:1;min-width:0;border:none;background:none;font:inherit;color:var(--ink);outline:none;padding:12px 0}
+.search-box input::placeholder{color:var(--muted)}
+.chapter{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);margin:16px 0;overflow:hidden}
+.chapter-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:var(--teal-soft)}
+.chapter-head .row{display:flex;gap:14px;align-items:flex-start}
+.chapter-head .modnum{background:var(--surface)}
+.chapter-head h3{font-size:1.25rem}
+.chapter-head .tp{color:var(--muted);font-size:.9rem;margin-top:2px}
+.chapter-head .ct{margin-left:auto;flex:0 0 auto;text-align:right;font-weight:700;color:var(--teal)}
+.chapter-head .ct span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.chapter-head .cov-bar{margin:12px 0 0;background:var(--surface)}
+.chapter-items{display:grid}
+.done-item{padding:16px 20px;border-bottom:1px solid var(--line)}
+.done-item:last-child{border-bottom:none}
+.done-item .qtext{font-size:1.04rem;margin:0 0 8px}
+.done-item .ans{margin:4px 0;font-size:.98rem}
+.done-item .ans .tag{font-weight:800;color:var(--good)}
+.done-item details{margin-top:8px}
+.done-item summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:.94rem;min-height:2.25rem;display:flex;align-items:center}
+.done-item .expl{color:var(--muted);margin:4px 0 0}
+.done-item .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.done-item .when{color:var(--muted);font-size:.88rem;font-weight:600}
+.done-item .foot .spacer{flex:1}
+.chapter-foot{padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.chapter-empty{padding:16px 20px;color:var(--muted)}
+.correct-item .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:560px){nav.tabs button{font-size:.72rem;padding:9px 0;letter-spacing:-.02em}}
+@media(max-width:400px){nav.tabs button{font-size:.64rem}}
 footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.92rem}
 footer p{margin:6px 0}
 @media (prefers-reduced-motion:reduce){
@@ -353,9 +410,9 @@ function fmtDur(sec){var h=Math.floor(sec/3600),m=Math.round(sec%3600/60);
 /* ---------- progress storage (this browser only, no account) ---------- */
 var STORAGE_KEY = "nacc-psw-progress-v1";
 var storageAvailable = false;
-var PROGRESS = { attempts:[], cards:{} };
+var PROGRESS = { attempts:[], cards:{}, done:{}, includeDone:false };
 function sanitizeProgress(raw){
-  var out = { attempts:[], cards:{} };
+  var out = { attempts:[], cards:{}, done:{}, includeDone: !!(raw && raw.includeDone) };
   if(!raw || typeof raw!=="object") return out;
   if(Array.isArray(raw.attempts)){
     raw.attempts.forEach(function(a){
@@ -396,6 +453,13 @@ function sanitizeProgress(raw){
         out.cards[i] = raw.cards[k];
     });
   }
+  if(raw.done && typeof raw.done==="object"){
+    Object.keys(raw.done).forEach(function(k){
+      var i = parseInt(k,10);
+      if(i>=0 && i<QUESTIONS.length)
+        out.done[i] = Math.max(0, Math.round(Number(raw.done[k])||0));
+    });
+  }
   return out;
 }
 function loadProgress(){
@@ -408,14 +472,14 @@ function loadProgress(){
     if(raw) PROGRESS = sanitizeProgress(JSON.parse(raw));
   }catch(e){
     storageAvailable = false;   // sandboxed iframe / private mode: run without persistence
-    PROGRESS = { attempts:[], cards:{} };
+    PROGRESS = { attempts:[], cards:{}, done:{}, includeDone:false };
   }
 }
 function saveProgress(){
   if(!storageAvailable) return false;
   try{
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(
-      { v:1, attempts:PROGRESS.attempts, cards:PROGRESS.cards }));
+      { v:2, attempts:PROGRESS.attempts, cards:PROGRESS.cards, done:PROGRESS.done, includeDone:PROGRESS.includeDone }));
     return true;
   }catch(e){
     storageAvailable = false;
@@ -423,7 +487,7 @@ function saveProgress(){
   }
 }
 function resetProgressData(){
-  PROGRESS = { attempts:[], cards:{} };
+  PROGRESS = { attempts:[], cards:{}, done:{}, includeDone:false };
   if(typeof cardState!=="undefined"){
     cardState.marks = PROGRESS.cards;
     cardState.filter = "all"; cardState.cat = "All";
@@ -497,9 +561,66 @@ function fmtDate(iso){
 var progressShow = { attempts:15, missed:25 };
 loadProgress();
 
+
+/* ---------- done pile ---------- */
+function doneCount(){ return Object.keys(PROGRESS.done).length; }
+function isDone(qi){ return Object.prototype.hasOwnProperty.call(PROGRESS.done, qi); }
+function setDone(qi,on){
+  if(on) PROGRESS.done[qi] = Date.now(); else delete PROGRESS.done[qi];
+  saveProgress();
+}
+function doneByModule(){
+  var c = MODULES.map(function(){ return 0; });
+  Object.keys(PROGRESS.done).forEach(function(k){ c[QUESTIONS[k][0]]++; });
+  return c;
+}
+function poolFor(mod){
+  var base = mod===-1 ? QUESTIONS.map(function(_,i){ return i; }) : BY_MODULE[mod].slice();
+  if(PROGRESS.includeDone) return base;
+  return base.filter(function(qi){ return !isDone(qi); });
+}
+function remainingFor(mod){ return poolFor(mod).length; }
+function coverageLine(){
+  var d = doneCount();
+  return d.toLocaleString()+" of "+TOTAL.toLocaleString()+" in your done pile · "
+    +(TOTAL-d).toLocaleString()+" still to cover";
+}
+function includeToggleHtml(){
+  return '<div class="include-row"><div class="tx"><b>Include done-pile questions again</b>'
+    + '<span>Off: questions in your done pile never come up, so you cover new ground. '
+    + 'On: bring them back for revision, e.g. near exam day.</span></div>'
+    + '<button class="switch" id="include-done" aria-pressed="'+PROGRESS.includeDone+'" '
+    + 'aria-label="Include done-pile questions again"><i></i></button></div>';
+}
+function bindIncludeToggle(rerender){
+  var b = document.getElementById("include-done");
+  if(b) b.addEventListener("click",function(){
+    PROGRESS.includeDone = !PROGRESS.includeDone;
+    saveProgress();
+    rerender();
+  });
+}
+function doneToggleBtn(qi){
+  var on = isDone(qi);
+  return '<button class="btn ghost small done-toggle" data-done-toggle="'+qi+'" aria-pressed="'+on+'">'
+    + (on ? "\u2713 In your done pile \u2014 tap to take out" : "\u2713 Put in done pile") + '</button>';
+}
+function bindDoneToggles(root, after){
+  root.querySelectorAll("[data-done-toggle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var qi = parseInt(b.getAttribute("data-done-toggle"),10);
+      setDone(qi, !isDone(qi));
+      var on = isDone(qi);
+      b.setAttribute("aria-pressed", on);
+      b.textContent = on ? "\u2713 In your done pile \u2014 tap to take out" : "\u2713 Put in done pile";
+      if(after) after();
+    });
+  });
+}
+
 /* ---------- navigation ---------- */
-var view = "home";       // home | practice | exam | mock | cards | notes | progress | session | results
-var TABS = [["home","Home"],["practice","Practice"],["exam","Exam"],["mock","Mock"],["cards","Cards"],["notes","Notes"],["progress","Progress"]];
+var view = "home";       // home | practice | exam | mock | cards | notes | done | progress | session | results
+var TABS = [["home","Home"],["practice","Practice"],["exam","Exam"],["mock","Mock"],["cards","Cards"],["notes","Notes"],["done","Done"],["progress","Progress"]];
 function renderTabs(){
   tabsEl.innerHTML = TABS.map(function(t){
     var cur = (view===t[0]) ? ' aria-current="page"' : "";
@@ -519,6 +640,7 @@ function go(v){
   else if(v==="mock") renderMockSetup();
   else if(v==="cards") renderCards();
   else if(v==="notes") renderNotes();
+  else if(v==="done") renderDonePile();
   else if(v==="progress") renderProgress();
   window.scrollTo(0,0);
 }
@@ -529,6 +651,8 @@ function renderHome(){
   var mods = MODULES.map(function(m,i){
     var a = acc[i];
     var accTxt = a.t>0 ? ' · '+Math.round(a.c/a.t*100)+'% so far ('+a.c+'/'+a.t+')' : '';
+    var dc = doneByModule()[i];
+    if(dc>0) accTxt += ' · '+dc+' of '+MOD_COUNTS[i]+' in done pile';
     return '<button class="modrow" data-mod="'+i+'">'
       + '<span class="modnum">'+(i+1)+'</span>'
       + '<span><span class="nm">'+esc(m[0])+'</span><span class="tp" style="display:block">'+esc(m[1])+accTxt+'</span></span>'
@@ -542,14 +666,17 @@ function renderHome(){
     + '<span class="stat"><b>'+TOTAL.toLocaleString()+'</b> questions</span>'
     + '<span class="stat"><b>13</b> modules</span>'
     + '<span class="stat"><b>'+FLASHCARDS.length+'</b> flashcards</span>'
+    + (doneCount()>0 ? '<span class="stat"><b>'+doneCount().toLocaleString()+'</b> in done pile · <b>'
+        +(TOTAL-doneCount()).toLocaleString()+'</b> left to cover</span>' : '')
     + '<span class="stat">Real exam: <b>200 questions · 2.5 hrs · 65% to pass</b></span>'
     + '</div></section>'
     + '<div class="modes">'
-    + modeCard("practice","Learn as you go","Practice mode","Answer one question at a time and see the correct answer with an explanation right away. Pick a module or mix all 13.")
+    + modeCard("practice","Learn as you go","Practice mode","Answer one question at a time and see the correct answer with an explanation right away. Get it right and you can retire it to your done pile, so it never repeats — that is how you cover all "+TOTAL.toLocaleString()+" questions.")
     + modeCard("exam","Test yourself","Exam mode","No feedback until the end, then your score against the 65% pass mark with a full review of what you missed.")
     + modeCard("mock","Against the clock","Timed mock exams","25, 50, or 100 questions at 45 seconds each — or the full 200-question, 2.5-hour NACC simulation. Flag questions and jump around with the question grid.")
     + modeCard("cards","Quick review","Flashcards",FLASHCARDS.length+" cards: medical abbreviations and key concepts from every module. Tap to flip.")
     + progressCard()
+    + doneCard()
     + '<button class="mode wide" data-go="notes"><span class="k">Study notes</span><h3>Key notes by module</h3>'
     + '<p>The must-know points for each of the 13 modules — read these before a mock exam, or use them to review weak areas after one.</p>'
     + '<div class="go">Read the notes →</div></button>'
@@ -588,13 +715,25 @@ function progressCard(){
     + '<h3>Your progress</h3><p>'+desc+'</p>'
     + '<div class="go">View progress →</div></button>';
 }
+function doneCard(){
+  var d = doneCount(), left = TOTAL - d;
+  var desc = d>0
+    ? d.toLocaleString()+" of "+TOTAL.toLocaleString()+" questions mastered ("+Math.round(d/TOTAL*100)
+      +"%) · "+left.toLocaleString()+" still to cover. Done-pile questions stay out of practice, exams, and mocks "
+      +"until you take them back out. Browse them chapter by chapter, search, or bring any question back."
+    : "When you get a question right, put it in your done pile and it will not come up again in practice, exams, "
+      +"or mocks. Work through the pile and you will cover all "+TOTAL.toLocaleString()+" questions with no repeats.";
+  return '<button class="mode wide" data-go="done"><span class="k">Mastered questions</span>'
+    + '<h3>Done pile</h3><p>'+desc+'</p>'
+    + '<div class="go">Open done pile \u2192</div></button>';
+}
 function modeCard(goTo,k,title,desc){
   return '<button class="mode" data-go="'+goTo+'"><span class="k">'+k+'</span><h3>'+title+'</h3><p>'+desc+'</p>'
     + '<div class="go">Start →</div></button>';
 }
 function footerHtml(){
   var saveLine = storageAvailable
-    ? 'Your progress is saved only in this browser on this device — no account, nothing sent anywhere. '
+    ? 'Your progress and done pile are saved only in this browser on this device — no account, nothing sent anywhere. '
       + 'Clearing browser data, or Reset in Progress, removes it.'
     : 'Progress can\u2019t be saved in this browser, so scores last for this visit only.';
   return '<footer><p>Practice questions for study purposes — these are not official NACC exam questions. '
@@ -610,10 +749,11 @@ var setupSel = {
 };
 function moduleChips(mode){
   var sel = setupSel[mode].module;
-  var html = '<button class="chip" data-chip="-1" aria-pressed="'+(sel===-1)+'">All 13 modules<small>'+TOTAL.toLocaleString()+'</small></button>';
+  var html = '<button class="chip" data-chip="-1" aria-pressed="'+(sel===-1)+'">All 13 modules<small>'
+    + remainingFor(-1).toLocaleString()+'</small></button>';
   MODULES.forEach(function(m,i){
     html += '<button class="chip" data-chip="'+i+'" aria-pressed="'+(sel===i)+'">'
-      + (i+1)+". "+esc(SHORT[i])+'<small>'+MOD_COUNTS[i]+'</small></button>';
+      + (i+1)+". "+esc(SHORT[i])+'<small>'+remainingFor(i)+'</small></button>';
   });
   return html;
 }
@@ -625,16 +765,31 @@ function lengthChips(mode,options){
 }
 function renderSetup(mode){
   var isP = mode==="practice";
+  var avail = remainingFor(setupSel[mode].module);
+  var want = setupSel[mode].length;
+  var poolNote = PROGRESS.includeDone
+    ? '<p class="pool-note">Done-pile questions are included again for revision. <b>'+coverageLine()+'.</b></p>'
+    : '<p class="pool-note">Counts show questions <b>not</b> in your done pile. <b>'+coverageLine()+'.</b></p>';
+  if(avail===0)
+    poolNote += '<p class="pool-note">Everything here is already in your done pile. '
+      + 'Pick another module, take questions back out in the Done tab, or turn on revision above.</p>';
+  else if(avail<want)
+    poolNote += '<p class="pool-note">Only <b>'+avail+'</b> question'+(avail===1?"":"s")
+      + ' left here, so this session will use '+(avail===1?"it":"all "+avail)+'.</p>';
   app.innerHTML = '<section class="setup">'
     + '<h2>'+(isP?"Practice mode":"Exam mode")+'</h2>'
     + '<p class="sub">'+(isP
-        ? "Instant feedback after every answer, with an explanation. Questions and answer choices are shuffled each time, so repeats still test you."
-        : "Answer everything first — explanations come at the end. You can flag questions and move back and forth before submitting. Scored against the 65% NACC pass mark.")
+        ? "Instant feedback after every answer, with an explanation. Get a question right and you can put it in your done pile so it never repeats."
+        : "Answer everything first — explanations come at the end. You can flag questions and move back and forth before submitting. Scored against the 65% NACC pass mark. Afterwards you can add your correct answers to your done pile.")
     + '</p>'
+    + includeToggleHtml()
     + '<div class="lbl">Module</div><div class="chips" id="modchips">'+moduleChips(mode)+'</div>'
     + '<div class="lbl">How many questions</div><div class="chips" id="lenchips">'+lengthChips(mode,[10,20,30,50])+'</div>'
-    + '<div class="btn-row"><button class="btn primary" id="start">Start '+(isP?"practising":"exam")+'</button></div>'
+    + poolNote
+    + '<div class="btn-row"><button class="btn primary" id="start"'+(avail===0?' disabled style="opacity:.45"':'')
+    + '>Start '+(isP?"practising":"exam")+'</button></div>'
     + '</section>' + footerHtml();
+  bindIncludeToggle(function(){ renderSetup(mode); });
   document.getElementById("modchips").addEventListener("click",function(e){
     var b=e.target.closest("[data-chip]"); if(!b) return;
     setupSel[mode].module = parseInt(b.getAttribute("data-chip"),10);
@@ -646,9 +801,8 @@ function renderSetup(mode){
     renderSetup(mode);
   });
   document.getElementById("start").addEventListener("click",function(){
-    var pool = setupSel[mode].module===-1
-      ? QUESTIONS.map(function(_,i){return i;})
-      : BY_MODULE[setupSel[mode].module].slice();
+    var pool = poolFor(setupSel[mode].module);
+    if(pool.length===0) return;
     startSession(mode, shuffle(pool).slice(0,setupSel[mode].length), null);
   });
 }
@@ -660,9 +814,19 @@ function renderMockSetup(){
     {n:200, tag:"Full NACC simulation"}
   ];
   var sel = setupSel.mock.length;
+  var avail = remainingFor(-1);
+  var poolNote = PROGRESS.includeDone
+    ? '<p class="pool-note">Done-pile questions are included again for revision. <b>'+coverageLine()+'.</b></p>'
+    : '<p class="pool-note">Mocks draw only from questions <b>not</b> in your done pile. <b>'+coverageLine()+'.</b></p>';
+  if(avail===0)
+    poolNote += '<p class="pool-note">Your done pile holds every question. Take some back out in the Done tab, or turn on revision above.</p>';
+  else if(avail<sel)
+    poolNote += '<p class="pool-note">Only <b>'+avail.toLocaleString()+'</b> questions are left outside your done pile, '
+      + 'so this mock will use '+avail.toLocaleString()+' questions ('+fmtTime(avail*45)+' on the clock).</p>';
   app.innerHTML = '<section class="setup"><h2>Timed mock exam</h2>'
     + '<p class="sub">Mixed questions from all 13 modules at real exam pace — 45 seconds per question. '
     + 'The timer counts down and submits automatically at zero. Flag tricky questions and use the grid to jump around, just like managing your time in the real exam.</p>'
+    + includeToggleHtml()
     + '<div class="presets">'
     + presets.map(function(p){
         var secs = p.n*45;
@@ -671,9 +835,11 @@ function renderMockSetup(){
           + '<div class="big">'+p.n+' questions</div>'
           + '<div class="det">'+fmtDur(secs)+' on the clock ('+fmtTime(secs)+') · 65% to pass ('+Math.ceil(p.n*0.65)+' correct)</div></button>';
       }).join("")
-    + '</div>'
-    + '<div class="btn-row"><button class="btn primary" id="startmock">Start mock exam</button></div>'
+    + '</div>' + poolNote
+    + '<div class="btn-row"><button class="btn primary" id="startmock"'+(avail===0?' disabled style="opacity:.45"':'')
+    + '>Start mock exam</button></div>'
     + '</section>' + footerHtml();
+  bindIncludeToggle(renderMockSetup);
   app.querySelectorAll("[data-preset]").forEach(function(b){
     b.addEventListener("click",function(){
       setupSel.mock.length = parseInt(b.getAttribute("data-preset"),10);
@@ -681,8 +847,10 @@ function renderMockSetup(){
     });
   });
   document.getElementById("startmock").addEventListener("click",function(){
-    var pool = shuffle(QUESTIONS.map(function(_,i){return i;}));
-    startSession("mock", pool.slice(0,setupSel.mock.length), setupSel.mock.length*45);
+    var pool = shuffle(poolFor(-1));
+    if(pool.length===0) return;
+    var n = Math.min(setupSel.mock.length, pool.length);
+    startSession("mock", pool.slice(0,n), n*45);
   });
 }
 
@@ -748,7 +916,12 @@ function renderQuestion(){
     var right = item.chosen===item.correctPos;
     feedback = '<div class="feedback '+(right?"good":"bad")+'" role="status">'
       + '<div class="verdict">'+(right?"✓ Correct":"✗ Not quite — the correct answer is "+letters[item.correctPos])+'</div>'
-      + '<p>'+esc(q[4])+'</p></div>';
+      + '<p>'+esc(q[4])+'</p>'
+      + (right ? doneToggleBtn(item.qi)
+               + '<p style="margin-top:8px;color:var(--muted);font-size:.92rem">'
+               + 'Done-pile questions stay out of practice, exams, and mocks until you take them back out in the Done tab.</p>'
+               : "")
+      + '</div>';
   }
 
   var nav = "";
@@ -759,7 +932,7 @@ function renderQuestion(){
     }
     var correctSoFar = S.items.filter(function(it){return it.revealed && it.chosen===it.correctPos;}).length;
     var doneSoFar = S.items.filter(function(it){return it.revealed;}).length;
-    if(doneSoFar>0) nav += '<div class="score-live">So far: '+correctSoFar+' of '+doneSoFar+' correct ('+Math.round(correctSoFar/doneSoFar*100)+'%)</div>';
+    if(doneSoFar>0) nav += '<div class="score-live">So far: '+correctSoFar+' of '+doneSoFar+' correct ('+Math.round(correctSoFar/doneSoFar*100)+'%) · '+doneCount().toLocaleString()+' of '+TOTAL.toLocaleString()+' in done pile</div>';
   } else {
     nav = '<div class="sess-nav">'
       + '<button class="btn ghost" id="prev"'+(S.idx===0?" disabled style=\"opacity:.45\"":"")+'>← Prev</button>'
@@ -795,6 +968,11 @@ function renderQuestion(){
       }
       renderQuestion();
     });
+  });
+  bindDoneToggles(app, function(){
+    var live = app.querySelector(".score-live");
+    if(live) live.textContent = live.textContent.replace(/[\d,]+ of [\d,]+ in done pile/,
+      doneCount().toLocaleString()+" of "+TOTAL.toLocaleString()+" in done pile");
   });
   var next = document.getElementById("next");
   if(next) next.addEventListener("click",function(){
@@ -909,6 +1087,22 @@ function renderResults(){
   }).join("");
 
   var missed = S.items.filter(function(it){return it.chosen!==it.correctPos;});
+  var correctItems = S.items.filter(function(it){return it.chosen===it.correctPos;});
+  var correctHtml = "";
+  if(correctItems.length){
+    correctHtml = '<h2 class="section-h">Questions you got right ('+correctItems.length+')</h2>'
+      + '<p class="section-sub">Put the ones you have mastered in your done pile and they will not come up again '
+      + 'in practice, exams, or mocks. You can take any of them back out in the Done tab.</p>'
+      + '<div class="btn-row" style="margin:0 0 16px"><button class="btn primary" id="add-all-done" style="width:auto"></button></div>'
+      + '<p class="pool-note" id="done-summary" style="margin:0 0 16px"></p>'
+      + '<div class="missed">' + correctItems.map(function(it){
+          var q = QUESTIONS[it.qi];
+          return '<article class="miss correct-item"><span class="qmod">Module '+(q[0]+1)+' · '+esc(SHORT[q[0]])+'</span>'
+            + '<p class="qtext">'+esc(q[1])+'</p>'
+            + '<p class="ans correct"><span class="tag">Correct:</span> '+esc(q[2][q[3]])+'</p>'
+            + '<div class="foot">'+doneToggleBtn(it.qi)+'</div></article>';
+        }).join("") + '</div>';
+  }
   var missedHtml = missed.length===0
     ? '<p class="section-sub">Perfect score — nothing missed. Try a longer set or a timed mock to keep the streak going.</p>'
     : '<div class="missed">' + missed.map(function(it){
@@ -950,15 +1144,43 @@ function renderResults(){
     + '<h2 class="section-h">By module</h2>'
     + '<p class="section-sub">Modules under 65% are worth another round of practice and a look at the key notes.</p>'
     + '<div class="breakdown">'+breakdown+'</div>'
+    + correctHtml
     + '<h2 class="section-h">'+(missed.length? "Review what you missed ("+missed.length+")" : "Review")+'</h2>'
     + missedHtml
     + '<div class="btn-row">'
     + (missed.length? '<button class="btn primary" id="retry">Retry the '+missed.length+' missed</button>' : "")
     + '<button class="btn ghost" id="again">New '+modeLabel().toLowerCase()+'</button>'
+    + '<button class="btn ghost" id="view-done">Done pile</button>'
     + '<button class="btn ghost" id="view-progress">View progress</button>'
     + '<button class="btn ghost" id="home">Home</button>'
     + '</div></section>' + footerHtml();
 
+  function refreshDoneUi(){
+    var inPile = correctItems.filter(function(it){ return isDone(it.qi); }).length;
+    var bulk = document.getElementById("add-all-done");
+    if(bulk){
+      bulk.textContent = inPile===correctItems.length
+        ? "\u2713 All "+correctItems.length+" correct answers are in your done pile"
+        : "Add all "+correctItems.length+" correct answers to done pile";
+      bulk.disabled = inPile===correctItems.length;
+      bulk.style.opacity = bulk.disabled ? ".6" : "";
+    }
+    var sum = document.getElementById("done-summary");
+    if(sum) sum.innerHTML = "<b>"+coverageLine()+".</b>";
+  }
+  bindDoneToggles(app, refreshDoneUi);
+  var bulkBtn = document.getElementById("add-all-done");
+  if(bulkBtn) bulkBtn.addEventListener("click",function(){
+    correctItems.forEach(function(it){ if(!isDone(it.qi)) PROGRESS.done[it.qi] = Date.now(); });
+    saveProgress();
+    app.querySelectorAll("[data-done-toggle]").forEach(function(b){
+      b.setAttribute("aria-pressed","true");
+      b.textContent = "\u2713 In your done pile \u2014 tap to take out";
+    });
+    refreshDoneUi();
+  });
+  refreshDoneUi();
+  document.getElementById("view-done").addEventListener("click",function(){ go("done"); });
   var retry = document.getElementById("retry");
   if(retry) retry.addEventListener("click",function(){
     startSession("practice", shuffle(missed.map(function(it){return it.qi;})), null);
@@ -1007,12 +1229,12 @@ function renderProgress(){
       + 'flashcard marks just won\u2019t be kept between visits. Open this page in a regular browser '
       + 'window to save your progress.</div>';
 
-  if(attempts.length===0 && known+learning===0){
+  if(attempts.length===0 && known+learning===0 && doneCount()===0){
     app.innerHTML = '<section class="progress-view"><h2>Your progress</h2>'
       + '<p class="section-sub" style="margin-top:6px">Saved in this browser on this device — no account needed.</p>'
       + storageNote
       + '<div class="empty-card"><h3>Nothing saved yet</h3>'
-      + '<p>Finish a practice set, exam, or mock and it will show up here: your scores over time, '
+      + '<p>Finish a practice set, exam, or mock and it will show up here: your scores over time, your done-pile coverage, '
       + 'accuracy by module, and every question you missed with its explanation. Flashcard marks are saved too.</p>'
       + '<div class="btn-row" style="justify-content:center">'
       + '<button class="btn primary" id="prog-practice" style="width:auto">Start practising</button>'
@@ -1035,6 +1257,24 @@ function renderProgress(){
     + '<div class="summary-card"><div class="num">'+known+'<span style="font-size:1.1rem;color:var(--muted)">/'+FLASHCARDS.length+'</span></div>'
     + '<div class="lab">Flashcards known'+(learning?" · "+learning+" still learning":"")+'</div></div>'
     + '</div>';
+
+  var dc = doneCount(), dByMod = doneByModule();
+  var coverage = '<h2 class="section-h">Question coverage</h2>'
+    + '<div class="coverage" style="margin-top:10px"><div class="big">'+dc.toLocaleString()
+    + ' <span>of '+TOTAL.toLocaleString()+' in your done pile ('+Math.round(dc/TOTAL*100)+'%)</span></div>'
+    + '<div class="cov-bar"><i style="width:'+(dc/TOTAL*100)+'%"></i></div>'
+    + '<div class="cov-meta"><span>'+(TOTAL-dc).toLocaleString()+' still to cover</span>'
+    + '<span>'+(PROGRESS.includeDone ? "Revision on: done questions can come up again"
+                                     : "Done questions stay out of practice, exams, and mocks")+'</span></div>'
+    + '<div class="breakdown" style="margin-top:14px">'
+    + MODULES.map(function(m,i){
+        var p = Math.round(dByMod[i]/MOD_COUNTS[i]*100);
+        return '<div class="brow"><span class="bn">'+(i+1)+'. '+esc(m[0])+'</span>'
+          + '<span class="bs">'+dByMod[i]+'/'+MOD_COUNTS[i]+' done · '+(MOD_COUNTS[i]-dByMod[i])+' left</span>'
+          + '<span class="bbar"><i style="width:'+p+'%"></i></span></div>';
+      }).join("")
+    + '</div>'
+    + '<div class="btn-row"><button class="btn ghost" id="prog-done">Open done pile</button></div></div>';
 
   var trend = "";
   if(attempts.length){
@@ -1123,13 +1363,14 @@ function renderProgress(){
   app.innerHTML = '<section class="progress-view"><h2>Your progress</h2>'
     + '<p class="section-sub" style="margin-top:6px">Saved in this browser on this device — no account, '
     + 'nothing sent anywhere. It stays here until you reset it or clear your browser data.</p>'
-    + storageNote + summary + trend + history + byModule + missedHtml + cardsLine
+    + storageNote + summary + coverage + trend + history + byModule + missedHtml + cardsLine
     + '<div class="reset-zone"><h3 style="font-size:1.25rem">Start over</h3>'
-    + '<p>Resetting permanently deletes every saved attempt, missed question, and flashcard mark '
+    + '<p>Resetting permanently deletes every saved attempt, missed question, flashcard mark, and your whole done pile '
     + 'from this browser. It cannot be undone, and it does not affect anyone else\u2019s progress.</p>'
     + '<button class="btn danger" id="reset-progress">Reset my progress</button></div>'
     + '</section>' + footerHtml();
 
+  document.getElementById("prog-done").addEventListener("click",function(){ go("done"); });
   var moreA = document.getElementById("more-attempts");
   if(moreA) moreA.addEventListener("click",function(){
     progressShow.attempts = attempts.length; renderProgress();
@@ -1151,9 +1392,165 @@ function renderProgress(){
   document.getElementById("reset-progress").addEventListener("click",function(){
     openConfirm("Reset my progress?",
       "This permanently deletes "+attempts.length+" saved attempt"+(attempts.length===1?"":"s")
-      +", your missed questions, and your flashcard marks from this browser. It cannot be undone.",
+      +", your missed questions, your flashcard marks, and your done pile ("+doneCount().toLocaleString()
+      +" questions) from this browser. It cannot be undone.",
       "Keep my progress", "Reset my progress",
       function(){ resetProgressData(); renderProgress(); window.scrollTo(0,0); });
+  });
+}
+
+
+/* ---------- done pile tab ---------- */
+var doneUI = { q:"", shown:{} };
+function doneMatches(qi, needle){
+  if(!needle) return true;
+  var q = QUESTIONS[qi];
+  return (q[1]+" "+q[2][q[3]]+" "+q[4]).toLowerCase().indexOf(needle) >= 0;
+}
+function renderDonePile(keepScroll){
+  var y = keepScroll ? window.scrollY : 0;
+  var d = doneCount(), left = TOTAL - d;
+  var storageNote = storageAvailable ? ""
+    : '<div class="storage-note" role="status">Your done pile can\u2019t be saved in this browser '
+      + '(it may be in private mode, or storage is blocked), so it lasts for this visit only. '
+      + 'Open this page in a regular browser window to keep it between visits.</div>';
+  var head = '<section class="done-view"><h2>Done pile</h2>'
+    + '<p class="section-sub" style="margin-top:6px">Questions you have mastered. They stay out of practice, '
+    + 'exams, and mocks, so every session covers new ground. Take any question back out and it returns to rotation.</p>'
+    + storageNote
+    + '<div class="coverage"><div class="big">'+d.toLocaleString()
+    + ' <span>of '+TOTAL.toLocaleString()+' done ('+Math.round(d/TOTAL*100)+'%)</span></div>'
+    + '<div class="cov-bar"><i style="width:'+(d/TOTAL*100)+'%"></i></div>'
+    + '<div class="cov-meta"><span>'+left.toLocaleString()+' still to cover</span>'
+    + '<span>'+(left===0 ? "Every question mastered \u2014 turn on revision below to review them all"
+                         : "Keep going \u2014 no repeats until the pile is full")+'</span></div></div>'
+    + includeToggleHtml();
+  if(d===0){
+    app.innerHTML = head
+      + '<div class="empty-card"><h3>Your done pile is empty</h3>'
+      + '<p>Answer a question correctly in practice, an exam, or a mock, then tap \u201cPut in done pile\u201d. '
+      + 'It will wait here, sorted by chapter, and will not come up again until you take it back out. '
+      + 'That is how you work through all '+TOTAL.toLocaleString()+' questions without repeats.</p>'
+      + '<div class="btn-row" style="justify-content:center">'
+      + '<button class="btn primary" id="done-practice" style="width:auto">Start practising</button>'
+      + '<button class="btn ghost" id="done-mock">Timed mock</button></div></div>'
+      + '</section>' + footerHtml();
+    bindIncludeToggle(function(){ renderDonePile(true); });
+    document.getElementById("done-practice").addEventListener("click",function(){ go("practice"); });
+    document.getElementById("done-mock").addEventListener("click",function(){ go("mock"); });
+    return;
+  }
+  app.innerHTML = head
+    + '<div class="done-tools"><label class="search-box"><span aria-hidden="true">\u2315</span>'
+    + '<input id="done-search" type="search" placeholder="Search your done pile\u2026" '
+    + 'aria-label="Search your done pile" value="'+esc(doneUI.q)+'"></label>'
+    + '<button class="btn danger" id="done-reset">Reset done pile</button></div>'
+    + '<p class="pool-note" id="done-match-note"></p>'
+    + '<div id="done-list"></div>'
+    + '</section>' + footerHtml();
+  bindIncludeToggle(function(){ renderDonePile(true); });
+  var search = document.getElementById("done-search");
+  search.addEventListener("input",function(){
+    doneUI.q = search.value;
+    doneUI.shown = {};
+    renderDoneList();
+  });
+  document.getElementById("done-reset").addEventListener("click",function(){
+    openConfirm("Reset your done pile?",
+      "This takes all "+doneCount().toLocaleString()+" questions back out of your done pile, so they can "
+      + "come up again in practice, exams, and mocks. Your scores and flashcard marks are not affected.",
+      "Keep my done pile", "Reset done pile",
+      function(){ PROGRESS.done = {}; saveProgress(); doneUI.q=""; doneUI.shown={}; renderDonePile(); });
+  });
+  renderDoneList();
+  if(keepScroll) window.scrollTo(0,y);
+}
+function renderDoneList(){
+  var list = document.getElementById("done-list");
+  if(!list) return;
+  var needle = doneUI.q.trim().toLowerCase();
+  var byMod = MODULES.map(function(){ return []; });
+  Object.keys(PROGRESS.done).map(Number).sort(function(a,b){ return a-b; }).forEach(function(qi){
+    if(doneMatches(qi, needle)) byMod[QUESTIONS[qi][0]].push(qi);
+  });
+  var matches = byMod.reduce(function(n,a){ return n+a.length; },0);
+  var note = document.getElementById("done-match-note");
+  if(note) note.innerHTML = needle
+    ? "<b>"+matches.toLocaleString()+"</b> matching question"+(matches===1?"":"s")+" in your done pile, sorted by chapter."
+    : "Sorted by chapter, Module 1 to 13. Tap \u201cTake out of done pile\u201d to send a question back into rotation.";
+  if(matches===0){
+    list.innerHTML = '<div class="empty-card"><h3>No matches</h3>'
+      + '<p>Nothing in your done pile matches \u201c'+esc(doneUI.q)+'\u201d. Try a shorter search.</p></div>';
+    return;
+  }
+  var dByMod = doneByModule();
+  list.innerHTML = MODULES.map(function(m,i){
+    var items = byMod[i];
+    if(needle && items.length===0) return "";
+    var limit = doneUI.shown[i] || 25;
+    var shown = items.slice(0, limit);
+    var pct = Math.round(dByMod[i]/MOD_COUNTS[i]*100);
+    var body;
+    if(items.length===0){
+      body = '<p class="chapter-empty">Nothing from this chapter in your done pile yet \u2014 '
+        + MOD_COUNTS[i]+' questions still to cover.</p>';
+    } else {
+      body = '<div class="chapter-items">' + shown.map(function(qi){
+        var q = QUESTIONS[qi], when = PROGRESS.done[qi];
+        return '<article class="done-item"><p class="qtext">'+esc(q[1])+'</p>'
+          + '<p class="ans"><span class="tag">Correct:</span> '+esc(q[2][q[3]])+'</p>'
+          + '<details><summary>Why this answer</summary><p class="expl">'+esc(q[4])+'</p></details>'
+          + '<div class="foot"><span class="when">'
+          + (when ? "Added "+esc(fmtDate(new Date(when).toISOString())) : "In your done pile")
+          + '</span><span class="spacer"></span>'
+          + '<button class="btn ghost small" data-remove-done="'+qi+'">Take out of done pile</button>'
+          + '</div></article>';
+      }).join("") + '</div>';
+      var foot = "";
+      if(items.length>shown.length)
+        foot += '<button class="btn ghost small" data-more-done="'+i+'">Show more from this chapter ('
+          + shown.length+' of '+items.length+' shown)</button>';
+      if(dByMod[i]>0)
+        foot += '<button class="btn ghost small" data-clear-mod="'+i+'">Take out all '
+          + dByMod[i]+' from this chapter</button>';
+      if(foot) body += '<div class="chapter-foot">'+foot+'</div>';
+    }
+    return '<section class="chapter"><div class="chapter-head"><div class="row">'
+      + '<span class="modnum">'+(i+1)+'</span>'
+      + '<span><h3>Module '+(i+1)+' \u00b7 '+esc(m[0])+'</h3><span class="tp">'+esc(m[1])+'</span></span>'
+      + '<span class="ct">'+dByMod[i]+' of '+MOD_COUNTS[i]+' done<span>'
+      + (MOD_COUNTS[i]-dByMod[i])+' left \u00b7 '+pct+'%</span></span></div>'
+      + '<div class="cov-bar"><i style="width:'+pct+'%"></i></div></div>'
+      + body + '</section>';
+  }).join("");
+  list.querySelectorAll("[data-remove-done]").forEach(function(b){
+    b.addEventListener("click",function(){
+      setDone(parseInt(b.getAttribute("data-remove-done"),10), false);
+      renderDonePile(doneCount()>0);
+    });
+  });
+  list.querySelectorAll("[data-more-done]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i = parseInt(b.getAttribute("data-more-done"),10);
+      doneUI.shown[i] = (doneUI.shown[i] || 25) + 50;
+      renderDoneList();
+    });
+  });
+  list.querySelectorAll("[data-clear-mod]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i = parseInt(b.getAttribute("data-clear-mod"),10);
+      openConfirm("Take out Module "+(i+1)+"?",
+        "This takes all "+doneByModule()[i]+" done-pile questions from "+MODULES[i][0]
+        +" back into rotation for practice, exams, and mocks.",
+        "Keep them done", "Take them out",
+        function(){
+          Object.keys(PROGRESS.done).forEach(function(k){
+            if(QUESTIONS[k][0]===i) delete PROGRESS.done[k];
+          });
+          saveProgress();
+          renderDonePile(doneCount()>0);
+        });
+    });
   });
 }
 
@@ -1305,6 +1702,8 @@ function renderNotes(){
 /* ---------- keyboard shortcuts ---------- */
 document.addEventListener("keydown",function(e){
   if(overlay.innerHTML) { if(e.key==="Escape") closeOverlay(); return; }
+  var tag = e.target && e.target.tagName;
+  if(tag==="INPUT" || tag==="TEXTAREA" || tag==="SELECT") return;
   if(view==="session" && S && !S.submitted){
     var item = S.items[S.idx];
     var map = {a:0,b:1,c:2,d:3,"1":0,"2":1,"3":2,"4":3};
